@@ -24,12 +24,11 @@ from openrazer_daemon.dbus_services.dbus_methods import endpoints_by_feature
 from openrazer_daemon.dbus_services.service import DBusService
 from openrazer_daemon.misc.battery_notifier import BatteryManager
 
-BLUETOOTH_VENDOR_ID = 0x068E
 MISC = 'razer.device.misc'
 
 
 def bluetooth_models(device_classes):
-    return {(BLUETOOTH_VENDOR_ID, model.BLUETOOTH_PID): model for model in device_classes if model.BLUETOOTH_PID is not None}
+    return {(model.BLUETOOTH_VID, model.BLUETOOTH_PID): model for model in device_classes if model.BLUETOOTH_PID is not None}
 
 
 @functools.cache
@@ -108,7 +107,7 @@ class BluetoothMouse(DBusService):
 
     @dbus.service.method(MISC, out_signature='ai')
     def getVidPid(self):
-        return [BLUETOOTH_VENDOR_ID, self.MODEL.BLUETOOTH_PID]
+        return [self.MODEL.BLUETOOTH_VID, self.MODEL.BLUETOOTH_PID]
 
     @dbus.service.method(MISC, out_signature='s')
     def getDeviceImage(self):
