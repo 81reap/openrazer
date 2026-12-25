@@ -1321,6 +1321,9 @@ class RazerOrochiV2Bluetooth(RazerOrochiV2Receiver):
     Class for the Razer Orochi V2 (Bluetooth)
     """
     USB_PID = 0x0095
+    BLUETOOTH_VID = 0x1532
+    BLUETOOTH_PID = 0x0095
+    BLUETOOTH_NAME = 'Razer Orochi V2 (Bluetooth)'
 
 
 class RazerOrochiV22026Receiver(__RazerDevice):

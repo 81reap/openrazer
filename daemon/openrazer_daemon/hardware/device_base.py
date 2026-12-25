@@ -34,6 +34,7 @@ class RazerDevice(DBusService):
 
     USB_VID: int
     USB_PID: int
+    BLUETOOTH_VID = 0x068E
     BLUETOOTH_PID: Optional[int] = None
     BLUETOOTH_NAME: Optional[str] = None
     HAS_MATRIX = False
